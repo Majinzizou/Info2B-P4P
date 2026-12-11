@@ -1,0 +1,16 @@
+# Ant / NetBeans
+build/
+dist/
+nbproject/private/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+._*
+
+# Java
+*.class
