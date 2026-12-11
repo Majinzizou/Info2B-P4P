@@ -12,6 +12,7 @@ public class ClassementDlg extends javax.swing.JDialog {
     private Joueur Joueur2;
     private boolean ok = false;
     private LesJoueurs lj;
+    private Color[] couleurs; // une couleur fixe par joueur pour l'histogramme
 
 
     public ClassementDlg(java.awt.Frame parent, boolean modal, LesJoueurs lesj, LesParties lp) {
@@ -24,7 +25,7 @@ public class ClassementDlg extends javax.swing.JDialog {
         this.tabC = new int[this.lesJo.getNbJoueurs()];
         initClassement();
         initListeJoueursClasses();
-        
+        installeHisto();
     }
 
 
@@ -55,13 +56,30 @@ public class ClassementDlg extends javax.swing.JDialog {
         ListeClassement.setModel(modele);
     }
 
-    private void dessineHisto() {
-        Graphics g = PanHisto.getGraphics();
-        int nbJo = this.lesJo.getNbJoueurs();
-        int nbPa = Math.max(1, this.lesPa.getNbPartie()); 
+    // l'histogramme est dessiné par un panneau dédié (paintComponent) :
+    // dessiner avec getGraphics() depuis paint() était instable (dessin effacé, couleurs qui changent à chaque rafraîchissement)
+    private void installeHisto() {
+        this.couleurs = new Color[this.lesJo.getNbJoueurs()];
+        for (int i = 0; i < couleurs.length; i++)
+            couleurs[i] = Color.getHSBColor((float) i / Math.max(1, couleurs.length), 0.55f, 0.9f);
+        PanHisto.setLayout(new BorderLayout());
+        PanHisto.add(new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                dessineHisto(g, getWidth(), getHeight());
+            }
+        }, BorderLayout.CENTER);
+        PanHisto.revalidate();
+    }
 
-        int largeurMax = this.PanHisto.getWidth() - 100;
-        int hautMax = this.PanHisto.getHeight() - 100;
+    private void dessineHisto(Graphics g, int largeur, int hauteur) {
+        int nbJo = this.lesJo.getNbJoueurs();
+        if (nbJo == 0) return;
+        int nbPa = Math.max(1, this.lesPa.getNbPartie());
+
+        int largeurMax = largeur - 100;
+        int hautMax = hauteur - 100;
         int decalageLarg = 50;
         int largRect = largeurMax / nbJo;
 
@@ -70,28 +88,19 @@ public class ClassementDlg extends javax.swing.JDialog {
             int nbVic = jo.getNbpartiesGagnees();
             int hauteurRect = (int)(((double)nbVic / nbPa) * hautMax);
 
-            
-            Color c = new Color((float)Math.random(), (float)Math.random(), (float)Math.random());
-            g.setColor(c);
-
-           
+            g.setColor(couleurs[i]);
             int x = decalageLarg + i * largRect;
-            int y = PanHisto.getHeight() - hauteurRect - 30;
+            int y = hauteur - hauteurRect - 30;
             g.fillRect(x, y, largRect - 10, hauteurRect);
 
-            
+            // nombre de victoires au-dessus de la barre, pseudo en dessous (centrés, sans chevauchement)
             g.setColor(Color.BLACK);
-            g.drawString(jo.getPseudo(), x, PanHisto.getHeight() - 15);
-            g.drawString(nbVic + " victoires", x, PanHisto.getHeight() - 2);
+            FontMetrics fm = g.getFontMetrics();
+            String nb = String.valueOf(nbVic);
+            int centre = x + (largRect - 10) / 2;
+            g.drawString(nb, centre - fm.stringWidth(nb) / 2, y - 4);
+            g.drawString(jo.getPseudo(), centre - fm.stringWidth(jo.getPseudo()) / 2, hauteur - 12);
         }
-    }
-
-    @Override
-    public void paint(Graphics g) {
-        super.paint(g); 
-         if (lesPa != null) {
-        dessineHisto();
-    }
     }
 
     @SuppressWarnings("unchecked")

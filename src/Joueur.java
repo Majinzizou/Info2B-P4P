@@ -79,7 +79,7 @@ public class Joueur {
         { Joueur jo = this.adversaires.get(i);
             boolean trouve = false;
             for (int j=0; j< lj.getNbJoueurs() ;j++)
-                if (lj.getJoueur(i).pseudo.equals(jo.pseudo))
+                if (lj.getJoueur(j).pseudo.equals(jo.pseudo))
                     trouve = true;
             if (!trouve) lj.ajouteJoueur(jo);     
         }

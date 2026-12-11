@@ -122,6 +122,8 @@ public class VisuJoueurDlg extends javax.swing.JDialog {
     private void ListeJoueursActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ListeJoueursActionPerformed
         // TODO add your handling code here:
         int ind= ListeJoueurs.getSelectedIndex();
+        // la liste déclenche aussi cet événement quand on la vide/remplit (indice -1, ou lj pas encore initialisé)
+        if (ind < 0 || this.lj == null) return;
         this.joueurCourant= this.lj.getJoueur(ind);
         afficheJoueurCourant();
         

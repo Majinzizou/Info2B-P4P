@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 // Boîte de dialogue personnalisée pour afficher les scores des joueurs sous forme graphique et textuelle.
@@ -97,7 +98,9 @@ public class ScoresDlg extends javax.swing.JDialog {
                 // Dessine les parts du camembert
                 int angleDepart = 0;
                 for (int i = 0; i < nbJoueurs; i++) {
-                    int angle = (int) ((tabVictoires[i] / (double) totalVictoires) * 360);
+                    int angle = (int) Math.round((tabVictoires[i] / (double) totalVictoires) * 360);
+                    // la dernière part va jusqu'au bout, sinon les arrondis laissent un trou dans le camembert
+                    if (i == nbJoueurs - 1) angle = 360 - angleDepart;
                     g.setColor(couleursJoueurs[i]);
                     g.fillArc(centreX - rayon, centreY - rayon, 2 * rayon, 2 * rayon, angleDepart, angle);
                     angleDepart += angle;
@@ -132,6 +135,9 @@ public class ScoresDlg extends javax.swing.JDialog {
             String texte = joueur.getPseudo() + " (" + String.format("%.2f", pourcentage) + "%)";
             JButton bouton = new JButton(texte);
             bouton.setBackground(couleursJoueurs[i]);
+            // un clic sur le bouton affiche les statistiques du joueur
+            bouton.addActionListener(e -> JOptionPane.showMessageDialog(this, joueur.toString(),
+                    "Statistiques de " + joueur.getPseudo(), JOptionPane.INFORMATION_MESSAGE));
             couleur.add(bouton);
         }
     }

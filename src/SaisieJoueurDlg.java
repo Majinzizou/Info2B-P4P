@@ -159,7 +159,17 @@ public class SaisieJoueurDlg extends javax.swing.JDialog {
     }//GEN-LAST:event_ParcourirActionPerformed
 
     private void ValiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ValiderActionPerformed
-       this.nj.setPseudo(Pseudo.getText());
+        String pseudo = Pseudo.getText().trim();
+        // le pseudo sert d'identifiant (rechJoueur) : il ne doit être ni vide ni déjà pris
+        if (pseudo.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Le pseudo ne peut pas être vide.", "Pseudo", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (this.lj.rechJoueur(pseudo) != null) {
+            JOptionPane.showMessageDialog(this, "Ce pseudo est déjà utilisé.", "Pseudo", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        this.nj.setPseudo(pseudo);
         this.nj.setPhoto(this.photo);
         this.lj.ajouteJoueur(this.nj); 
         this.ok = true;

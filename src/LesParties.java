@@ -15,14 +15,13 @@ public class LesParties {
  public int getNbPartie() {return this.lstp.size();}
  public void ajoutePartie(Partie p) {this.lstp.add(p);}
 
+ // toutes les parties jouées par le joueur de pseudo p (liste vide si aucune)
  public LesParties rechPartie(String p) {
  LesParties lp=new LesParties();
  for (int i=0; i<lstp.size();i++)
-    if (lstp.get(i).getJ1().equals(p) || getPartie(i).getJ2().equals(p) ) {
+    if (lstp.get(i).getJ1().getPseudo().equals(p) || getPartie(i).getJ2().getPseudo().equals(p))
         lp.ajoutePartie(lstp.get(i));
-        return lp;
-    }
- return null;
+ return lp;
  }
  public String toString(){
  String s = "";

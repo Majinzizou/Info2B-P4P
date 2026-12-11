@@ -106,6 +106,9 @@ private void initPanneau() {
                     this.pxd = -1;
                     this.pyd = -1;
                     this.PJeu.deposePion(joueurCourant, xsel, ysel);
+                    // le joueur vient de poser un de ses galets : il en a un de moins
+                    if (joueurCourant == 1) this.nbgj1--;
+                    else this.nbgj2--;
                     this.caseCourante = new Case();
                     for (int i = 0; i < this.PJeu.getCase(xsel, ysel).getNbPions(); i++)
                         this.caseCourante.empilePion(this.PJeu.getCase(xsel, ysel).getValCase(i));
@@ -163,10 +166,11 @@ private void initPanneau() {
                     else if (valeur == 2) btPion.setBackground(new Color(101, 52, 0));
                     PB.add(btPion);
                 }
-                this.pack();
-                this.setSize(800, 600);
             }
         }
+        // on rafraîchit le plateau une seule fois, sans redimensionner la fenêtre
+        this.PCentre.revalidate();
+        this.PCentre.repaint();
     }
 
     private void traiteFinTour() {
@@ -180,18 +184,42 @@ private void initPanneau() {
             this.finPartie = true;
         } else if (this.joueurCourant == 1) {
             this.joueurCourant = 2;
-            if (this.nbgj2 == 0) {
-                Message.setText("Match nul");
-                this.finPartie = true;
-            } else Message.setText("C'est au joueur 2 de jouer");
+            if (this.nbgj2 == 0) matchNul();
+            else Message.setText("C'est au joueur 2 de jouer");
         } else {
             this.joueurCourant = 1;
-            if (this.nbgj1 == 0) {
-                Message.setText("Match nul");
-                this.finPartie = true;
-            } else Message.setText("C'est au joueur 1 de jouer");
+            if (this.nbgj1 == 0) matchNul();
+            else Message.setText("C'est au joueur 1 de jouer");
         }
         affichePanneau();
+    }
+
+    // plus de galets à poser : la partie est nulle, on l'enregistre comme les victoires
+    private void matchNul() {
+        Message.setText("Match nul");
+        this.lp.ajoutePartie(new Partie(this.joueur1, this.joueur2, this.compt, 0));
+        this.compt = 0;
+        this.finPartie = true;
+    }
+
+    // remet tout à zéro pour une nouvelle partie (y compris un tour en cours)
+    private void nouvellePartie() {
+        this.lejeu = new Jeu();
+        this.PJeu = lejeu.getPlateau();
+        this.joueurCourant = 1;
+        this.nbgj1 = 8;
+        this.nbgj2 = 8;
+        this.compt = 0;
+        this.finPartie = false;
+        this.selection = false;
+        this.caseCourante = null;
+        this.nbPionsDepot = 0;
+        this.PPions.removeAll();
+        this.PPions.revalidate();
+        this.PPions.repaint();
+        Message.setText("C'est au joueur " + joueurCourant + " de jouer");
+        affichePanneau();
+        afficheJoueurs();
     }
 
     private void afficheCaseCourante() {
@@ -210,10 +238,9 @@ private void initPanneau() {
                 PPions.add(panPion);
             }
         } else PPions.removeAll();
-        this.PPions.validate();
+        // on met juste à jour le panneau (la fenêtre ne doit pas bouger ni changer de taille)
+        this.PPions.revalidate();
         this.PPions.repaint();
-        this.setSize(800, 600);
-        this.setLocation(200, 200);
     }
 
  
@@ -464,9 +491,11 @@ private void initPanneau() {
     }//GEN-LAST:event_BVisualiserActionPerformed
 
     private void AjouterJouActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AjouterJouActionPerformed
-       SaisieJoueurDlg sj = new SaisieJoueurDlg(P4P.this, true, this.listeJ); 
+       SaisieJoueurDlg sj = new SaisieJoueurDlg(P4P.this, true, this.listeJ);
+        // la taille doit être fixée avant setVisible : la boîte est modale, setVisible ne rend la main qu'à sa fermeture
+        sj.setSize(600, 600);
+        sj.setLocationRelativeTo(this);
         sj.setVisible(true);
-        sj.setSize(600, 600); 
     }//GEN-LAST:event_AjouterJouActionPerformed
 
     private void BSelectionnerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BSelectionnerActionPerformed
@@ -479,17 +508,7 @@ private void initPanneau() {
         
         this.joueur1 = diag.getJoueur1();
         this.joueur2 = diag.getJoueur2();
-        afficheJoueurs();
-        this.lejeu = new Jeu();
-        this.PJeu = lejeu.getPlateau();
-        this.joueurCourant = 1;
-        this.nbgj1 = 8;
-        this.nbgj2 = 8;
-        this.compt = 0;
-        this.finPartie = false;
-        Message.setText("C'est au joueur " + joueurCourant + " de jouer");
-        initPanneau();
-        affichePanneau();
+        nouvellePartie();
     }
 
       
@@ -497,8 +516,8 @@ private void initPanneau() {
 
     private void BClassementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BClassementActionPerformed
         ClassementDlg dialog = new ClassementDlg(this, true, listeJ, lp);
-         
-dialog.setVisible(true);
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
 
     }//GEN-LAST:event_BClassementActionPerformed
 
@@ -515,19 +534,7 @@ dialog.setVisible(true);
     }//GEN-LAST:event_BScoreActionPerformed
 
     private void BRejouerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BRejouerActionPerformed
-        this.lejeu = new Jeu();
-        this.PJeu = lejeu.getPlateau();
-        this.joueurCourant = 1;
-        this.nbgj1 = 8;
-        this.nbgj2 = 8;
-        this.compt = 0;
-        this.finPartie = false;
-        Message.setText("C'est au joueur " + joueurCourant + " de jouer");
-        
-    affichePanneau();
-    afficheJoueurs();
-
-
+        nouvellePartie();
     }//GEN-LAST:event_BRejouerActionPerformed
 
     /**

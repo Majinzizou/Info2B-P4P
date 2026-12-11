@@ -49,22 +49,18 @@ public void creationJoueursTest(LesParties lp) {
 
     Partie p;
 
-   
-    jm.ajoutPartieJoue(js, 1); js.ajoutPartieJoue(jm, 0);
-    p = new Partie(jm, js, 10, 1);
+    // le constructeur de Partie enregistre déjà le résultat chez les deux joueurs
+    // (il ne faut pas rappeler ajoutPartieJoue, sinon chaque partie est comptée plusieurs fois)
+    p = new Partie(jm, js, 10, 1); // Mario gagne
     lp.ajoutePartie(p);
 
-    jm.ajoutPartieJoue(js, 1); js.ajoutPartieJoue(jm, 0);
-    p = new Partie(jm, js, 12, 1);
+    p = new Partie(jm, js, 12, 1); // Mario gagne
     lp.ajoutePartie(p);
 
-    jm.ajoutPartieJoue(js, 1); js.ajoutPartieJoue(jm, 0);
-    p = new Partie(jm, js, 14, 1);
+    p = new Partie(jm, js, 14, 1); // Mario gagne
     lp.ajoutePartie(p);
 
-   
-    js.ajoutPartieJoue(jm, 1); jm.ajoutPartieJoue(js, 0);
-    p = new Partie(js, jm, 15, 2);
+    p = new Partie(js, jm, 15, 1); // Sonic (j1 de cette partie) gagne
     lp.ajoutePartie(p);
 
     
