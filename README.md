@@ -3,19 +3,54 @@
 Jeu de plateau à deux joueurs en **Java Swing**, réalisé pour le projet d'**Info2B**
 (Licence Informatique-Électronique 1re année, Université de Bourgogne, 2024-2025), en binôme.
 
+<p align="center">
+  <img src="docs/captures/partie.png" width="640" alt="Partie en cours entre Mario et Sonic">
+</p>
+
 ## Le jeu
 
-Variante du Puissance 4 sur un plateau 4×4 : chaque joueur dispose de 8 pions,
-les pions s'empilent sur les cases et peuvent être déplacés vers une case adjacente
-(sans retour arrière). Le premier qui aligne 4 sommets de sa couleur (ligne, colonne
-ou diagonale) gagne.
+C'est un mélange de Puissance 4 et de jeu de semailles, sur un plateau de **4 × 4** cases.
 
-Fonctionnalités :
+- Au départ, chaque coin contient une pile de **2 galets neutres** (orange).
+- Chaque joueur possède **8 galets** à sa couleur : **rouge** pour le joueur 1, **marron** pour le joueur 2.
+- La couleur d'une case est celle du galet **au sommet** de sa pile (jaune = case vide).
 
-- choix des deux joueurs parmi une liste (pseudo + photo) ;
-- création et consultation des fiches joueurs ;
-- historique des parties et classement ;
-- statistiques des victoires sous forme de camembert (`ScoresDlg`).
+### Déroulement d'un tour
+
+1. Le joueur clique sur une case **non vide** : il y pose un de ses galets, puis ramasse toute la pile.
+2. Il **sème** ensuite les galets un par un, en commençant par celui du bas de la pile :
+   chaque galet va sur une case **voisine** (haut, bas, gauche ou droite) de la précédente,
+   **sans revenir** sur la case d'où il vient.
+3. Quand il n'a plus de galet en main, c'est au tour de l'adversaire.
+
+Les galets encore en main sont affichés à droite (« Galets à déposer ») :
+
+<p align="center">
+  <img src="docs/captures/semis.png" width="560" alt="Semis en cours : deux galets restent à déposer">
+</p>
+
+### Fin de partie
+
+- **Victoire** : à la fin de son tour, le joueur a 4 sommets de sa couleur alignés
+  (ligne, colonne ou diagonale).
+- **Match nul** : un joueur doit jouer alors qu'il n'a plus de galet.
+
+## Fonctionnalités
+
+- choix des deux joueurs parmi une liste, avec pseudo et photo ;
+- création de joueurs (pseudo unique, photo choisie sur le disque) et fiche de chaque joueur ;
+- historique des parties : chaque victoire ou match nul est enregistré chez les deux joueurs ;
+- **classement** avec histogramme des victoires, et **scores** en camembert
+  (un clic sur un joueur affiche ses statistiques).
+
+<p align="center">
+  <img src="docs/captures/scores.png" width="420" alt="Scores en camembert">
+  &nbsp;
+  <img src="docs/captures/classement.png" width="380" alt="Classement avec histogramme">
+</p>
+
+Menus : **Jeu** (Rejouer, Quitter), **Joueurs** (Sélectionner, Ajouter, Visualiser),
+**Statistiques** (Classement, Scores).
 
 ## Lancer le projet
 
@@ -35,11 +70,21 @@ cp -r src/Img build/classes/
 java -cp build/classes P4P
 ```
 
-## Organisation
+## Organisation du code
+
+| Classe | Rôle |
+| --- | --- |
+| `P4P` | fenêtre principale : affichage du plateau, déroulement d'un tour, menus |
+| `Jeu` | règles : cases voisines, interdiction du retour arrière, détection de la victoire |
+| `Plateau`, `Case` | grille 4 × 4 de piles de galets (sommet, empiler, défiler) |
+| `Joueur`, `LesJoueurs` | pseudo, photo, niveau, historique des résultats contre chaque adversaire |
+| `Partie`, `LesParties` | parties jouées ; créer une `Partie` enregistre le résultat chez les deux joueurs |
+| `SelectionJoueurDlg`, `SaisieJoueurDlg`, `VisuJoueurDlg` | choix, création et fiche des joueurs |
+| `ClassementDlg`, `ScoresDlg` | classement (histogramme) et scores (camembert) |
 
 ```
-src/          code source (classes métier + fenêtres Swing .java/.form)
+src/          code source (.java + .form des fenêtres NetBeans)
 src/Img/      photos des joueurs
-docs/         rapport du projet (Rapport_Info2B.pdf)
+docs/         rapport du projet (Rapport_Info2B.pdf) et captures d'écran
 nbproject/    configuration NetBeans / Ant
 ```
