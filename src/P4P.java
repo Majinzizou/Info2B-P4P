@@ -113,9 +113,10 @@ private void initPanneau() {
                     for (int i = 0; i < this.PJeu.getCase(xsel, ysel).getNbPions(); i++)
                         this.caseCourante.empilePion(this.PJeu.getCase(xsel, ysel).getValCase(i));
                     this.nbPionsDepot = this.caseCourante.getNbPions();
+                    // on vide la case AVANT de rafraîchir : sinon la pile ramassée restait affichée sur le plateau
+                    this.PJeu.getCase(xsel, ysel).videCase();
                     affichePanneau();
                     afficheCaseCourante();
-                    this.PJeu.getCase(xsel, ysel).videCase();
                 }
             } else {
                 if (this.nbPionsDepot != 0) {
