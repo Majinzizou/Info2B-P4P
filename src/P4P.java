@@ -476,15 +476,12 @@ private void initPanneau() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void MessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MessageActionPerformed
-        // TODO add your handling code here:
     }//GEN-LAST:event_MessageActionPerformed
 
     private void BVisualiserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BVisualiserActionPerformed
-        // TODO add your handling code here:
         VisuJoueurDlg diag= new VisuJoueurDlg(this,true,this.listeJ);
          diag.setSize(800, 600);
         diag.setVisible(true);
