@@ -1,0 +1,27 @@
+name: Compilation et tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compilation
+        run: |
+          javac -encoding UTF-8 -d build/classes src/*.java
+          cp -r src/Img build/classes/
+
+      - name: Tests JUnit 5 (interface Swing sous Xvfb)
+        run: |
+          curl -sSfLo junit.jar https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar
+          javac -encoding UTF-8 -cp build/classes:junit.jar -d build/test test/*.java
+          xvfb-run -a java -jar junit.jar execute --class-path build/classes:build/test --scan-class-path --fail-if-no-tests
