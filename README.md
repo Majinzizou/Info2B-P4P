@@ -1,5 +1,7 @@
 # P4P — Puissance Quatre Plus
 
+[![Compilation et tests](https://github.com/Majinzizou/L1-Info2B-P4P/actions/workflows/ci.yml/badge.svg)](https://github.com/Majinzizou/L1-Info2B-P4P/actions/workflows/ci.yml)
+
 Jeu de plateau à deux joueurs en **Java Swing**, réalisé pour le projet d'**Info2B**
 (Licence Informatique-Électronique 1re année, Université de Bourgogne, 2024-2025), en binôme.
 
@@ -22,6 +24,10 @@ C'est un mélange de Puissance 4 et de jeu de semailles, sur un plateau de **4 �
    chaque galet va sur une case **voisine** (haut, bas, gauche ou droite) de la précédente,
    **sans revenir** sur la case d'où il vient.
 3. Quand il n'a plus de galet en main, c'est au tour de l'adversaire.
+
+<p align="center">
+  <img src="docs/captures/partie.gif" width="560" alt="Animation : quelques tours joués en cliquant sur les cases">
+</p>
 
 Les galets encore en main sont affichés à droite (« Galets à déposer ») :
 
@@ -54,6 +60,9 @@ Menus : **Jeu** (Rejouer, Quitter), **Joueurs** (Sélectionner, Ajouter, Visuali
 
 ## Lancer le projet
 
+**Sans rien compiler** : télécharger `P4P.jar` dans les [Releases](https://github.com/Majinzizou/L1-Info2B-P4P/releases/latest),
+puis double-cliquer dessus ou lancer `java -jar P4P.jar` (Java 17 ou plus récent).
+
 **NetBeans** : ouvrir le dossier comme projet puis *Run*.
 
 **Ant** (Java 17) :
@@ -70,6 +79,12 @@ cp -r src/Img build/classes/
 java -cp build/classes P4P
 ```
 
+## Tests
+
+`test/P4PTest.java` contient des tests **JUnit 5** : les règles du jeu, l'enregistrement des
+parties chez les deux joueurs, et de vraies parties jouées en cliquant dans l'interface.
+Ils tournent sur GitHub à chaque push (l'interface sous Xvfb, un écran virtuel).
+
 ## Organisation du code
 
 | Classe | Rôle |
@@ -85,6 +100,7 @@ java -cp build/classes P4P
 ```
 src/          code source (.java + .form des fenêtres NetBeans)
 src/Img/      photos des joueurs
-docs/         rapport du projet (Rapport_Info2B.pdf) et captures d'écran
+test/         tests JUnit 5
+docs/         captures d'écran
 nbproject/    configuration NetBeans / Ant
 ```
